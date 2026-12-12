@@ -15,7 +15,7 @@ faiss-cpu
 duckdb
 pandas
 # openai
-streamlit
+streamlit==1.63.0
 langchain-groq
 duckduckgo-search
 pymupdf
