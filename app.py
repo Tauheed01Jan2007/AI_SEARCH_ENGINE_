@@ -24,8 +24,9 @@ try more langchain streamlit Agent examples at [https://github.com/langchain-ai/
 """
 
 ## Sidebar for setting
-st.sidebar.title("Settings")
-api_key = st.sidebar.text_input("Enter your Groq API key", type = "password")
+# st.sidebar.title("Settings")
+# api_key = st.sidebar.text_input("Enter your Groq API key", type = "password")
+api_key = st.secrets["GROQ_API_KEY"]
 
 if "messages" not in st.session_state:
     st.session_state["messages"]= [
