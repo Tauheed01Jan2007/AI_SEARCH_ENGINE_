@@ -1,5 +1,7 @@
 import streamlit as st
 from langchain_groq import ChatGroq
+from langchain_google_genai import ChatGoogleGenerativeAI
+
 from langchain_community.utilities import  WikipediaAPIWrapper, ArxivAPIWrapper
 from langchain_community.tools import ArxivQueryRun, WikipediaQueryRun, DuckDuckGoSearchRun
 from langchain.agents import create_agent
@@ -26,7 +28,8 @@ try more langchain streamlit Agent examples at [https://github.com/langchain-ai/
 ## Sidebar for setting
 # st.sidebar.title("Settings")
 # api_key = st.sidebar.text_input("Enter your Groq API key", type = "password")
-api_key = st.secrets["GROQ_API_KEY"]
+# api_key = st.secrets["GROQ_API_KEY"]
+api_key = st.secrets["GEMINI_API_KEY"]
 
 if "messages" not in st.session_state:
     st.session_state["messages"]= [
@@ -40,7 +43,7 @@ if prompt := st.chat_input(placeholder="what is machine learning?"):
     st.session_state.messages.append({"role":"user", "content": prompt})
     st.chat_message("user").write(prompt)
     
-    llm = ChatGroq(groq_api_key = api_key, model_name = "openai/gpt-oss-20b", streaming=True)
+    llm = ChatGroq(groq_api_key = api_key, model_name = "gemini-3.5-flask", streaming=True # "openai/gpt-oss-20b"
     search_agent = create_agent(tools = [search, wiki, arxiv], model = llm)
     
     with st.chat_message("assistant"):
