@@ -43,7 +43,7 @@ if prompt := st.chat_input(placeholder="what is machine learning?"):
     st.session_state.messages.append({"role":"user", "content": prompt})
     st.chat_message("user").write(prompt)
     
-    llm = ChatGroq(gemini_api_key = api_key, model_name = "gemini-3.5-flask", streaming=True) # "openai/gpt-oss-20b"
+    llm = ChatGoogleGenerativeAI(gemini_api_key = api_key, model_name = "gemini-3.5-flask", streaming=True) # "openai/gpt-oss-20b"
     search_agent = create_agent(tools = [search, wiki, arxiv], model = llm)
     
     with st.chat_message("assistant"):
